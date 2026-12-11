@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NatureFusion: Rethinking Infrared and Visible Image Fusion as Natural Complementary Enhancement</title>
+  <meta name="description" content="NatureFusion turns a low-light visible image and an infrared image into a natural RGB photograph, with targets rendered in the colors and textures of the scene instead of thermal patches.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NatureFusion">
+  <meta property="og:description" content="Rethinking Infrared and Visible Image Fusion as Natural Complementary Enhancement">
+  <meta property="og:url" content="https://jianfeng0369.github.io/NatureFusion/">
+  <meta property="og:image" content="https://jianfeng0369.github.io/NatureFusion/images/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23ffb02e'/%3E%3Cstop offset='1' stop-color='%23f0506e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23fff'/%3E%3Cpath d='M32 10a22 22 0 0 1 0 44z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%231d1d1f' stroke-opacity='.3' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 20 20"><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">NatureFusion</a>
+    <div class="nav-links">
+      <a href="#overview" data-i18n="nav.ov">Motivation</a>
+      <a href="#comparison" data-i18n="nav.results">Results</a>
+      <a href="#method" data-i18n="nav.method">Method</a>
+      <a href="#benchmarks" data-i18n="nav.bench">Benchmarks</a>
+      <a href="#dataset" data-i18n="nav.data">Dataset</a>
+      <a href="#citation" data-i18n="nav.cite">Citation</a>
+    </div>
+    <div class="nav-right">
+      <a class="nav-gh" href="https://github.com/jianfeng0369/NatureFusion" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-gh"/></svg>
+      </a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="on">EN</button>
+        <button type="button" data-lang="zh">中文</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-head">
+    <h1 class="title"><span class="grad">NatureFusion</span></h1>
+    <p class="subtitle" data-i18n="hero.sub">Rethinking Infrared and Visible Image Fusion<br class="br-d"> as Natural Complementary Enhancement</p>
+    <p class="authors">
+      <span>Jianfeng Ding<sup>1</sup></span>
+      <span>Linfeng Tang<sup>2</sup></span>
+      <span>Hao Zhang<sup>3</sup></span>
+      <span>Han Xu<sup>4</sup></span>
+      <span>Xunpeng Yi<sup>3</sup></span>
+      <span>Yibing Zhang<sup>3</sup></span>
+      <span>Meiqi Gong<sup>3</sup></span>
+      <span>Zhongyuan Wang<sup>1&dagger;</sup></span>
+      <span>Jiayi Ma<sup>3&dagger;</sup></span>
+    </p>
+    <p class="affils">
+      <span><sup>1</sup><span data-i18n="aff.1">NERCMS, School of Computer Science, Wuhan University</span></span>
+      <span><sup>2</sup><span data-i18n="aff.2">School of Robotics, Wuhan University</span></span>
+      <span class="aff-break" aria-hidden="true"></span>
+      <span><sup>3</sup><span data-i18n="aff.3">Electronic Information School, Wuhan University</span></span>
+      <span><sup>4</sup><span data-i18n="aff.4">School of Automation, Southeast University</span></span>
+      <span class="corr"><sup>&dagger;</sup><span data-i18n="aff.corr">Corresponding authors</span></span>
+    </p>
+    <div class="links">
+      <a class="btn btn-primary" href="https://arxiv.org/pdf/2611.01607">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+        <span data-i18n="btn.paper">Paper</span>
+      </a>
+      <a class="btn" href="https://arxiv.org/abs/2611.01607">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v4H3zM5 11v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M10 15h4"/></svg>
+        arXiv
+      </a>
+      <a class="btn" href="https://github.com/jianfeng0369/NatureFusion">
+        <svg viewBox="0 0 16 16" class="fill" aria-hidden="true"><use href="#i-gh"/></svg>
+        <span data-i18n="btn.code">Code</span>
+      </a>
+      <a class="btn" href="https://huggingface.co/jianfeng0369/NatureFusion"><span class="hf">🤗</span> <span data-i18n="btn.model">Model</span></a>
+      <a class="btn" href="https://huggingface.co/datasets/jianfeng0369/VINCO"><span class="hf">🤗</span> <span data-i18n="btn.data">Dataset</span></a>
+      <a class="btn" href="#citation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1M16 4h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></svg>
+        BibTeX
+      </a>
+    </div>
+  </div>
+
+  <div class="wrap-wide hero-stage reveal">
+    <div class="compare" id="hero-compare" style="--ar:1.25">
+      <img class="c-right" alt="NatureFusion result">
+      <img class="c-left" alt="Input images">
+      <span class="c-tag c-tag-left" id="hero-left-tag">Visible + Infrared</span>
+      <span class="c-tag c-tag-right">NatureFusion</span>
+      <div class="c-handle" role="slider" tabindex="0" aria-label="Comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="c-knob"></span></div>
+    </div>
+    <div class="hero-controls">
+      <div class="segmented" id="hero-input" role="tablist" aria-label="Input shown on the left">
+        <button class="on" data-input="both" role="tab" aria-selected="true" data-i18n="in.both">Visible + Infrared</button>
+        <button data-input="vi" role="tab" aria-selected="false" data-i18n="in.vi">Visible</button>
+        <button data-input="ir" role="tab" aria-selected="false" data-i18n="in.ir">Infrared</button>
+      </div>
+      <div class="thumbs" id="hero-thumbs"></div>
+    </div>
+  </div>
+</header>
+
+<section class="section alt" id="overview">
+  <div class="wrap">
+    <h2 class="h2 center reveal" data-i18n="ov.title">Infrared tells where targets are.<br class="br-d"> Visible tells how they should look.</h2>
+    <p class="lead reveal" data-i18n="ov.lead">Without ground truth, most fusion methods stay faithful to both sources and superimpose two physically distinct modalities, so salient infrared targets appear as bright thermal patches pasted onto the scene. NatureFusion instead redefines fusion as <strong>natural complementary enhancement</strong> and infers a clear, natural visible-style image from the registered visible and infrared pair.</p>
+    <figure class="card figure reveal">
+      <a href="images/figs/motivation.webp" target="_blank"><img src="images/figs/motivation.webp" alt="Visible, infrared, three competing methods and NatureFusion on an MFNet scene" loading="lazy"></a>
+      <figcaption data-i18n="ov.cap">(a)&ndash;(b) Visible and infrared inputs. (c)&ndash;(e) Degradation-aware fusion, task-driven fusion and single-modality enhancement turn the cyclist into a thermal patch or leave it in the dark. (f) NatureFusion renders the cyclist with a natural appearance. Gold boxes are person detections of a frozen RetinaNet.</figcaption>
+    </figure>
+    <div class="features">
+      <div class="feature reveal">
+        <h3 data-i18n="f1.t">Natural</h3>
+        <p data-i18n="f1.p">Targets are rendered with visible colors and textures consistent with the surrounding scene, rather than as bright thermal patches.</p>
+      </div>
+      <div class="feature reveal">
+        <h3 data-i18n="f2.t">Complementary</h3>
+        <p data-i18n="f2.p">Infrared locates targets hidden in the dark and provides their contours. Visible supplies the color, texture and layout of the scene.</p>
+      </div>
+      <div class="feature reveal">
+        <h3 data-i18n="f3.t">Enhancement</h3>
+        <p data-i18n="f3.p">Low-light scenes become clear and well lit. Detectors and segmenters pretrained on visible images score higher, with no retraining.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section light" id="comparison">
+  <div class="wrap">
+    <h2 class="h2 center reveal" data-i18n="cmp.title">See the difference.</h2>
+    <p class="lead reveal" data-i18n="cmp.lead">Two night scenes from MFNet and LLVIP. Pick any of the seven fusion or seven enhancement methods and slide to compare it with NatureFusion.</p>
+  </div>
+  <div class="wrap-wide reveal">
+    <div class="compare" id="cmp" style="--ar:1.25">
+      <img class="c-right" alt="NatureFusion result">
+      <img class="c-left" alt="Compared method">
+      <span class="c-tag c-tag-left" id="cmp-left-tag">DSPFusion</span>
+      <span class="c-tag c-tag-right">NatureFusion</span>
+      <div class="c-handle" role="slider" tabindex="0" aria-label="Comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="c-knob"></span></div>
+    </div>
+    <div class="m-groups" id="cmp-methods"></div>
+    <p class="picker-label" data-i18n="pick.scene">Scene</p>
+    <div class="scenes" id="cmp-scenes"></div>
+  </div>
+  <div class="wrap center reveal">
+    <div class="dl"><a class="btn btn-primary btn-lg" href="https://huggingface.co/jianfeng0369/NatureFusion"><span class="hf">🤗</span> <span data-i18n="m.dl">Download the NatureFusion model</span></a><a class="btn btn-lg btn-quark" href="https://pan.quark.cn/s/9e3c8de6c4c7?pwd=VTdp"><img src="images/icons/quark.png" alt=""> <span data-i18n="m.dl">Download the NatureFusion model</span></a></div>
+  </div>
+</section>
+
+<section class="section alt" id="method">
+  <div class="wrap">
+    <h2 class="h2 center reveal" data-i18n="m.title">Learn from a generative teacher.<br class="br-d"> Sharpen with a detector.</h2>
+    <p class="lead reveal" data-i18n="m.lead">A generative foundation model provides natural fusion demonstrations from the visible image and infrared target cues. A light-weight fusion adapter learns them on FLUX.2 [klein] with conditional flow matching, and a decoupled task adapter, supervised by a frozen detector, improves downstream performance while keeping the learned natural mapping unchanged.</p>
+    <figure class="card figure reveal">
+      <a href="images/figs/pipeline.webp" target="_blank"><img src="images/figs/pipeline.webp" alt="Training and inference pipeline of NatureFusion" loading="lazy"></a>
+      <figcaption data-i18n="m.cap">Training and inference pipeline. Flames and snowflakes denote trainable and frozen parameters.</figcaption>
+    </figure>
+    <div class="stages">
+      <div class="stage reveal">
+        <div class="stage-head"><span class="stage-no" data-i18n="s1.no">Stage I</span><h3 data-i18n="s1.t">Teacher guidance</h3></div>
+        <p data-i18n="s1.p"><span class="nw">GPT-Image-2</span> generates a natural fusion demonstration offline for each visible and infrared pair. It restores the lighting and reveals people with infrared cues, while preserving their appearance and the layout of the scene.</p>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-head"><span class="stage-no" data-i18n="s2.no">Stage II</span><h3 data-i18n="s2.t">Fusion learning</h3></div>
+        <p data-i18n="s2.p">A LoRA fusion adapter on FLUX.2 [klein] Base 9B learns from the demonstrations with conditional flow matching, conditioned only on the image pair. 300 updates on a single RTX 3090.</p>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-head"><span class="stage-no" data-i18n="s3.no">Stage III</span><h3 data-i18n="s3.t">Task adaptation</h3></div>
+        <p data-i18n="s3.p">With the fusion adapter frozen, a task adapter is trained under a frozen detector. A complementarity loss strengthens the complementary contribution of infrared, and an anchoring loss keeps the prediction without infrared unchanged.</p>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-head"><span class="stage-no" data-i18n="s4.no">Inference</span><h3 data-i18n="s4.t">Four steps</h3></div>
+        <p data-i18n="s4.p">Both adapters run on FLUX.2 [klein] 9B (Distilled) and turn a registered visible and infrared pair into a natural RGB image at its original resolution in four sampling steps.</p>
+      </div>
+    </div>
+    <div class="center reveal">
+      <div class="dl"><a class="btn btn-primary btn-lg" href="https://huggingface.co/jianfeng0369/NatureFusion"><span class="hf">🤗</span> <span data-i18n="m.dl">Download the NatureFusion model</span></a><a class="btn btn-lg btn-quark" href="https://pan.quark.cn/s/9e3c8de6c4c7?pwd=VTdp"><img src="images/icons/quark.png" alt=""> <span data-i18n="m.dl">Download the NatureFusion model</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section light" id="benchmarks">
+  <div class="wrap">
+    <h2 class="h2 center reveal" data-i18n="b.title">Natural for people.<br>Better for machines.</h2>
+    <p class="lead reveal" data-i18n="b.lead">Against seven multi-modal fusion methods, NatureFusion has the best no-reference perceptual quality, and detectors and segmenters pretrained on visible images, kept frozen, score highest on its fused images.</p>
+    <div class="metrics" id="metrics"></div>
+    <p class="note" data-i18n="b.note">Detection is the mean person AP<sub>50:95</sub> of seven frozen detectors (YOLO11x, YOLO26x, Faster <span class="nw">R-CNN</span>, RetinaNet, Cascade <span class="nw">R-CNN</span>, <span class="nw">RT-DETRv2</span>, <span class="nw">D-FINE-L</span>), and YOLO11x also supervises Stage III. Segmentation is the mean IoU over Car and Person of seven frozen segmenters. NatureFusion also ranks first against seven single-modality enhancement methods on all four metrics.</p>
+
+    <h3 class="h3 center reveal" data-i18n="b.det">Detection</h3>
+    <figure class="card figure reveal">
+      <a href="images/figs/detection.webp" target="_blank"><img src="images/figs/detection.webp" alt="Person detections of a frozen RetinaNet on an LLVIP scene for all methods" loading="lazy"></a>
+      <figcaption data-i18n="b.detcap">Person detections of a frozen RetinaNet on LLVIP. (a) merges the detections on the visible and infrared images.</figcaption>
+    </figure>
+    <h3 class="h3 center reveal" data-i18n="b.seg">Segmentation</h3>
+    <figure class="card figure reveal">
+      <a href="images/figs/segmentation.webp" target="_blank"><img src="images/figs/segmentation.webp" alt="Frozen OCRNet segmentation on an MFNet scene for all methods" loading="lazy"></a>
+      <figcaption data-i18n="b.segcap">Segmentation of a frozen OCRNet-HR48 on MFNet. Each crop is shown above its prediction.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section alt" id="dataset">
+  <div class="wrap">
+    <h2 class="h2 center reveal">VINCO</h2>
+    <p class="lead reveal" data-i18n="d.lead">We release the VINCO dataset, with three references generated by <span class="nw">GPT-Image-2</span> for each registered visible and infrared pair from LLVIP. <strong>NatureFusion is trained only on the Natural Fusion subset</strong>, which <a class="nw" href="https://arxiv.org/abs/2611.01607v1">arXiv v1</a> of the paper calls <span class="nw">LLVIP-NCE</span>.</p>
+    <div class="stats reveal">
+      <div><strong>779</strong><span data-i18n="d.n">samples</span></div>
+      <div><strong>536 / 132 / 111</strong><span data-i18n="d.split">scene-disjoint train / val / test</span></div>
+      <div><strong>1280 &times; 1024</strong><span data-i18n="d.res">resolution</span></div>
+    </div>
+    <article class="card ds reveal">
+      <a class="ds-img" href="images/figs/vinco_natural.webp" target="_blank"><img src="images/figs/vinco_natural.webp" alt="Visible, infrared and natural fusion of two VINCO samples" loading="lazy"></a>
+      <div class="ds-body">
+        <h3 data-i18n="d1.h">Natural fusion</h3>
+        <p data-i18n="d1.p">The training target of NatureFusion. Each sample pairs a visible and an infrared image with a natural fusion generated by <span class="nw">GPT-Image-2</span> and the LLVIP pedestrian boxes.</p>
+        <ul class="points">
+          <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span data-i18n="d1.a"><b>People made visible.</b> Pedestrians that are hard to see in the visible image become clearly recognizable in the natural fusion.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span data-i18n="d1.b"><b>Natural, not thermal.</b> Infrared contours guide the restoration, so people keep natural colors and textures instead of thermal patches.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span data-i18n="d1.c"><b>Ready to train.</b> LLVIP pedestrian boxes and a scene-disjoint split of 536 / 132 / 111.</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="card ds flip reveal">
+      <a class="ds-img" href="images/figs/vinco_supplementary.webp" target="_blank"><img src="images/figs/vinco_supplementary.webp" alt="Visible and infrared images, enhanced infrared and conventional fusion of the same samples" loading="lazy"></a>
+      <div class="ds-body">
+        <h3 data-i18n="d2.h">Enhanced infrared and conventional fusion</h3>
+        <p data-i18n="d2.p">To facilitate research on infrared enhancement and conventional fusion, we additionally provide two more references for each sample.</p>
+        <ul class="points">
+          <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span data-i18n="d2.a"><b>Enhanced infrared.</b> Sharper, cleaner infrared, guided by the visible image.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span data-i18n="d2.b"><b>Conventional fusion.</b> Generated from the natural fusion and the enhanced infrared, with people in their infrared appearance.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span data-i18n="d2.c"><b>Same samples and splits.</b> All 779 IDs and splits match the natural fusion.</span></li>
+        </ul>
+      </div>
+    </article>
+    <figure class="card figure reveal">
+      <a href="images/figs/vinco_generation.webp" target="_blank"><img src="images/figs/vinco_generation.webp" alt="Generation of the natural fusion, conventional fusion and enhanced infrared references for one VINCO sample" loading="lazy"></a>
+      <figcaption data-i18n="d.cap">Generation of the three references for LLVIP sample 010416. Each <span class="nw">GPT-Image-2</span> call takes the two images above it. The natural fusion receives the infrared image only inside the LLVIP person boxes, and the conventional fusion is generated from the natural fusion and the enhanced infrared.</figcaption>
+    </figure>
+    <div class="links reveal">
+      <a class="btn btn-primary btn-lg" href="https://huggingface.co/datasets/jianfeng0369/VINCO/tree/main/natural_fusion"><span class="hf">🤗</span> <span data-i18n="d.dl1">Natural Fusion</span></a>
+      <a class="btn btn-primary btn-lg" href="https://huggingface.co/datasets/jianfeng0369/VINCO/tree/main/enhanced_infrared"><span class="hf">🤗</span> <span data-i18n="d.dl2">Enhanced Infrared</span></a>
+      <a class="btn btn-primary btn-lg" href="https://huggingface.co/datasets/jianfeng0369/VINCO/tree/main/conventional_fusion"><span class="hf">🤗</span> <span data-i18n="d.dl3">Conventional Fusion</span></a>
+      <a class="btn btn-lg btn-quark" href="https://pan.quark.cn/s/e6c939232daa?pwd=wCpK"><img src="images/icons/quark.png" alt=""> <span data-i18n="d.dl1">Natural Fusion</span></a>
+      <a class="btn btn-lg btn-quark" href="https://pan.quark.cn/s/182ef4461764?pwd=NQVW"><img src="images/icons/quark.png" alt=""> <span data-i18n="d.dl2">Enhanced Infrared</span></a>
+      <a class="btn btn-lg btn-quark" href="https://pan.quark.cn/s/2544f360adc3?pwd=iNdv"><img src="images/icons/quark.png" alt=""> <span data-i18n="d.dl3">Conventional Fusion</span></a>
+    </div>
+    <p class="note dl-note reveal" data-i18n="d.quark">Each reference on Quark also needs the <a href="https://pan.quark.cn/s/5205d199ad28?pwd=R4RU">common files</a>, which hold the visible and infrared images, person boxes and manifests.<br class="br-d"> You can also download the <a href="https://huggingface.co/datasets/jianfeng0369/VINCO">whole dataset</a> from <span class="nw">Hugging Face</span> or <span class="nw"><a href="https://pan.quark.cn/s/7c4c0871631b?pwd=UR7p">all four ZIPs</a> from Quark.</span></p>
+  </div>
+</section>
+
+<section class="section light" id="citation">
+  <div class="wrap narrow">
+    <h2 class="h2 center reveal">BibTeX</h2>
+    <p class="lead cite-lead reveal" data-i18n="c.lead">If you find NatureFusion useful, or use VINCO, please cite:</p>
+    <div class="bib reveal">
+      <button class="copy" id="copy-bib" type="button" data-i18n="c.copy">Copy</button>
+<pre id="bibtex">@article{ding2026naturefusion,
+  title   = {NatureFusion: Rethinking Infrared and Visible Image Fusion as Natural Complementary Enhancement},
+  author  = {Ding, Jianfeng and Tang, Linfeng and Zhang, Hao and Xu, Han and Yi, Xunpeng and Zhang, Yibing and Gong, Meiqi and Wang, Zhongyuan and Ma, Jiayi},
+  journal = {arXiv preprint arXiv:2611.01607},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <p data-i18n="f.l1">Code: Apache 2.0. Weights: derived from FLUX.2 [klein], under the FLUX Non-Commercial License.</p>
+    <p data-i18n="f.l2">VINCO references: CC BY-NC 4.0. LLVIP frames and annotations follow the LLVIP terms.</p>
+    <p class="contact"><span data-i18n="f.q">Questions:</span> <a href="mailto:jianfeng0369@gmail.com">jianfeng0369@gmail.com</a></p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
