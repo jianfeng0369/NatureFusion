@@ -7,7 +7,7 @@ def arguments():
     parser = argparse.ArgumentParser(description='Fuse registered visible and infrared images at native resolution.')
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument('--vi', type=Path, help='Folder of visible images; pairs with same-named files in --ir')
-    inputs.add_argument('--manifest', type=Path, help='VINCO split manifest')
+    inputs.add_argument('--manifest', type=Path, help='JSONL file with sample_id, vi_path and ir_path for each image pair')
     parser.add_argument('--ir', type=Path, help='Folder of infrared images')
     parser.add_argument('--model', type=Path, required=True)
     parser.add_argument('--fusion', type=Path, required=True)
