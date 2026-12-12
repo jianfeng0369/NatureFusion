@@ -1,4 +1,4 @@
-const DATASET = { llvip: 'LLVIP', mfnet: 'MFNet' };
+const SOURCES = { llvip: 'LLVIP', mfnet: 'MFNet' };
 const HERO = ['mfnet_00689N', 'llvip_210033'];
 const SCENES = ['mfnet_00689N', 'llvip_210033'];
 const GROUPS = [
@@ -28,11 +28,12 @@ const STR = {
     'c.copied': 'Copied',
   },
   zh: {
-    'nav.ov': '动机', 'nav.results': '结果', 'nav.method': '方法', 'nav.bench': '评测', 'nav.data': '数据集', 'nav.cite': '引用',
+    'nav.ov': '动机', 'nav.results': '结果', 'nav.method': '方法', 'nav.bench': '评测', 'nav.cite': '引用',
     'hero.sub': '将红外与可见光图像融合<br class="br-d">重新定义为自然互补增强',
     'aff.1': '武汉大学计算机学院，国家多媒体软件工程技术研究中心', 'aff.2': '武汉大学机器人学院',
     'aff.3': '武汉大学电子信息学院', 'aff.4': '东南大学自动化学院', 'aff.corr': '通讯作者',
-    'btn.paper': '论文', 'btn.code': '代码', 'btn.model': '模型', 'btn.data': '数据集',
+    'btn.paper': '论文', 'btn.code': '推理代码', 'btn.model': '模型',
+    'release': '推理代码和模型权重已公开。<span>论文接收后，我们将开源数据集和训练代码。</span>',
     'in.both': '可见光 + 红外', 'in.vi': '可见光', 'in.ir': '红外',
     'ov.title': '红外指明目标位于何处，<br class="br-d">可见光决定目标如何呈现。',
     'ov.lead': '由于缺乏融合真值，现有方法大多追求对源图像的保真，将物理意义不同的两种模态直接叠加，使红外显著目标呈现为贴附于场景之上的热辐射亮斑。NatureFusion 将融合重新定义为<strong>自然互补增强</strong>，从配准的图像对中推理出清晰且自然的可见光风格图像。',
@@ -60,25 +61,9 @@ const STR = {
     'b.note': '检测指标为 7 个冻结检测器（YOLO11x、YOLO26x、Faster <span class="nw">R-CNN</span>、RetinaNet、Cascade <span class="nw">R-CNN</span>、<span class="nw">RT-DETRv2</span>、<span class="nw">D-FINE-L</span>）在行人类别上的 AP<sub>50:95</sub> 均值，其中 YOLO11x 同时用于监督第三阶段的训练。分割指标为 7 个冻结分割模型在 Car 与 Person 两个类别上的平均交并比（IoU）。此外，与 7 种单模态增强方法相比，NatureFusion 在全部四项指标上同样排名第一。',
     'b.det': '检测', 'b.detcap': '冻结 RetinaNet 在 LLVIP 上的行人检测结果。(a) 合并了可见光与红外图像各自的检测结果。',
     'b.seg': '分割', 'b.segcap': '冻结 OCRNet-HR48 在 MFNet 上的分割结果。每个局部放大图的下方为其预测。',
-    'd.lead': 'VINCO 数据集为 LLVIP 中每对配准的可见光与红外图像提供三种由 <span class="nw">GPT-Image-2</span> 生成的参考图像。<strong>NatureFusion 只用其中的 Natural Fusion 图像训练</strong>。在论文 <a class="nw" href="https://arxiv.org/abs/2611.01607v1">arXiv v1</a> 中，不含另外两种参考图像的 VINCO 称为 <span class="nw">LLVIP-NCE</span>。',
-    'd.cap': 'LLVIP 样本 010416 三种参考图像的生成过程。每次 <span class="nw">GPT-Image-2</span> 调用以其上方的两张图像为输入。生成自然融合图像时，红外图像只保留 LLVIP 行人框内的部分，传统融合图像则由自然融合图像与增强红外图像生成。',
-    'd.n': '样本', 'd.split': '场景互不重叠的训练 / 验证 / 测试', 'd.res': '分辨率',
-    'd1.h': '自然融合图像',
-    'd1.p': 'NatureFusion 的训练目标。每个样本包含一对可见光与红外图像、一张由 <span class="nw">GPT-Image-2</span> 生成的自然融合图像，以及 LLVIP 的行人框。',
-    'd1.a': '<b>行人显现。</b>可见光图像中难以看清的行人，在自然融合图像中清晰可辨。',
-    'd1.b': '<b>自然而非热斑。</b>红外轮廓引导复原，行人呈现自然的颜色与纹理，而非热辐射亮斑。',
-    'd1.c': '<b>开箱即用。</b>附带 LLVIP 行人框，以及场景互不重叠的 536 / 132 / 111 划分。',
-    'd2.h': '增强红外与传统融合图像',
-    'd2.p': '为推动红外增强与传统融合方向的研究，我们为每个样本特地补充了另外两种参考图像。',
-    'd2.a': '<b>增强红外。</b>以可见光图像为结构引导，得到边缘更清晰、噪声更少的红外图像。',
-    'd2.b': '<b>传统融合。</b>由自然融合图像与增强红外图像生成，行人保留其在红外图像中的外观。',
-    'd2.c': '<b>样本与划分一致。</b>全部 779 个样本与自然融合图像共用样本 ID 和划分。',
-    'd.dl1': '自然融合', 'd.dl2': '增强红外', 'd.dl3': '传统融合',
-    'd.quark': '夸克网盘中的每种参考图像都要配合<a href="https://pan.quark.cn/s/5205d199ad28?pwd=R4RU">公共文件</a>（可见光与红外图像、行人框和清单）使用。<br class="br-d">也可以从 <span class="nw">Hugging Face</span> 下载<a href="https://huggingface.co/datasets/jianfeng0369/VINCO">完整数据集</a>，或从夸克网盘一次<span class="nw">下载<a href="https://pan.quark.cn/s/7c4c0871631b?pwd=UR7p">全部四个 ZIP</a>。</span>',
-    'c.lead': '如果 NatureFusion 对您有帮助，或您使用了 VINCO，请引用：',
+    'c.lead': '如果我们的工作对您的研究有帮助，请引用 NatureFusion。',
     'c.copy': '复制', 'c.copied': '已复制',
     'f.l1': '代码：Apache 2.0。权重：基于 FLUX.2 [klein]，遵循 FLUX 非商业许可证。',
-    'f.l2': 'VINCO 参考图像：CC BY-NC 4.0。LLVIP 原始图像与标注遵循 LLVIP 使用条款。',
     'f.q': '联系方式：',
     'pick.inputs': '输入', 'pick.fusion': '多模态融合', 'pick.lle': '单模态增强',
     'mt.pq': '感知质量', 'mt.det': '冻结检测', 'mt.seg': '冻结分割',
@@ -90,7 +75,7 @@ let lang = 'en';
 const t = key => STR[lang][key];
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const label = scene => { const [ds, id] = scene.split('_'); return `${DATASET[ds]} ${id}`; };
+const label = scene => { const [ds, id] = scene.split('_'); return `${SOURCES[ds]} ${id}`; };
 const preload = src => { const im = new Image(); im.src = src; return im.decode().then(() => im); };
 const NAMES = Object.fromEntries(GROUPS.flatMap(([, ms]) => ms));
 const methodName = key => NAMES[key] ?? t(`in.${key}`);
